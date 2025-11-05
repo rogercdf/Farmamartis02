@@ -1,0 +1,1895 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assistente de Saúde - Farma Center Martins</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #27ae60;
+            --primary-dark: #219653;
+            --primary-light: #6fcf97;
+            --secondary: #2d9cdb;
+            --danger: #eb5757;
+            --warning: #f2c94c;
+            --light: #f9f9f9;
+            --dark: #333333;
+            --text: #2c3e50;
+            --green-gradient: linear-gradient(135deg, #27ae60 0%, #219653 100%);
+            --light-green: #e8f5e9;
+            --font-title: 'Montserrat', sans-serif;
+            --font-body: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8f5e9 100%);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 0;
+            font-family: var(--font-body);
+            overflow-x: hidden;
+        }
+        
+        /* Tela de Login */
+        .login-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 20px;
+        }
+        
+        .login-container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+        
+        .login-title {
+            color: var(--primary);
+            font-family: var(--font-title);
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .login-subtitle {
+            color: var(--dark);
+            margin-bottom: 25px;
+            font-size: 1rem;
+        }
+        
+        .login-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--green-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            margin: 0 auto 20px;
+        }
+        
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .login-input {
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .login-input:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(39, 174, 96, 0.2);
+        }
+        
+        .login-btn {
+            background: var(--green-gradient);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+        
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(39, 174, 96, 0.4);
+        }
+        
+        .login-options {
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .login-option {
+            background: #f5f5f5;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+        }
+        
+        .login-option:hover {
+            background: var(--light-green);
+            border-color: var(--primary-light);
+        }
+        
+        .login-footer {
+            margin-top: 20px;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        /* Letreiro de informações */
+        .info-ticker {
+            background: var(--primary);
+            color: white;
+            padding: 10px 0;
+            overflow: hidden;
+            position: relative;
+            font-weight: 600;
+            font-size: 0.9rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            z-index: 100;
+        }
+        
+        .ticker-content {
+            display: flex;
+            animation: ticker 25s linear infinite;
+            white-space: nowrap;
+        }
+        
+        .ticker-item {
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        @keyframes ticker {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 15px;
+        }
+        
+        /* CABEÇALHO SIMPLIFICADO */
+        .header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border-left: 4px solid var(--primary);
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            margin-right: 20px;
+        }
+        
+        .logo {
+            width: 70px;
+            height: 70px;
+            border-radius: 10px;
+            object-fit: cover;
+            border: 2px solid var(--primary);
+            background: white;
+            padding: 3px;
+        }
+        
+        .logo-placeholder {
+            width: 70px;
+            height: 70px;
+            background: var(--green-gradient);
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            text-align: center;
+            padding: 5px;
+            border: 2px solid var(--primary-light);
+            font-size: 0.7rem;
+        }
+        
+        .header-content {
+            flex: 1;
+        }
+        
+        .header-title {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+            font-weight: 800;
+            font-family: var(--font-title);
+        }
+        
+        .header-subtitle {
+            color: var(--dark);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        .page-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: var(--font-title);
+            font-weight: 700;
+        }
+        
+        .user-info {
+            background: var(--light-green);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 4px solid var(--primary);
+            font-weight: 500;
+        }
+        
+        .user-info-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .user-info span {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1rem;
+        }
+        
+        .action-section {
+            margin: 20px 0;
+        }
+        
+        .action-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 16px;
+            background: var(--green-gradient);
+            color: white;
+            text-align: center;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(39, 174, 96, 0.3);
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(39, 174, 96, 0.4);
+        }
+        
+        .whatsapp-btn {
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            box-shadow: 0 4px 8px rgba(37, 211, 102, 0.3);
+        }
+        
+        .whatsapp-btn:hover {
+            box-shadow: 0 6px 12px rgba(37, 211, 102, 0.4);
+        }
+        
+        .sections-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        /* MELHORIAS DE RESPONSIVIDADE */
+        @media (max-width: 480px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .header {
+                padding: 15px;
+                margin-bottom: 15px;
+            }
+            
+            .logo, .logo-placeholder {
+                width: 60px;
+                height: 60px;
+            }
+            
+            .header-title {
+                font-size: 1.3rem;
+            }
+            
+            .page-title {
+                font-size: 1.3rem;
+            }
+            
+            .action-btn {
+                padding: 14px;
+                font-size: 1rem;
+            }
+        }
+        
+        @media (min-width: 768px) {
+            .container {
+                max-width: 1000px;
+                padding: 20px;
+            }
+            
+            .header-title {
+                font-size: 1.7rem;
+            }
+            
+            .page-title {
+                font-size: 1.7rem;
+            }
+            
+            .sections-container {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 20px;
+            }
+        }
+        
+        .section {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.06);
+            border-top: 3px solid var(--primary);
+        }
+        
+        .section-title {
+            color: var(--primary);
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--light-green);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: var(--font-title);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        
+        .reminder-list {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-bottom: 15px;
+        }
+        
+        .reminder-list::-webkit-scrollbar {
+            width: 4px;
+        }
+        
+        .reminder-list::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        
+        .reminder-list::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+        
+        .reminder-item {
+            background: var(--light-green);
+            padding: 12px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .reminder-item.urgent {
+            border-left-color: var(--danger);
+            background: #ffeaea;
+        }
+        
+        .reminder-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+        
+        .reminder-title {
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--dark);
+        }
+        
+        .reminder-time {
+            font-weight: 700;
+            color: var(--primary);
+            background: white;
+            padding: 3px 6px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+        }
+        
+        .urgent .reminder-time {
+            color: var(--danger);
+        }
+        
+        .reminder-details {
+            margin-bottom: 8px;
+            color: var(--text);
+            font-size: 0.85rem;
+        }
+        
+        .reminder-actions {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 6px 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.3s ease;
+            font-size: 0.8rem;
+        }
+        
+        .btn:active {
+            transform: translateY(1px);
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+        
+        .btn-success {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-warning {
+            background: var(--warning);
+            color: white;
+        }
+        
+        .btn-info {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .add-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 10px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .add-btn:active {
+            background: var(--primary-dark);
+            transform: translateY(1px);
+        }
+        
+        .form-container {
+            display: none;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.06);
+            border-top: 3px solid var(--primary);
+        }
+        
+        .form-group {
+            margin-bottom: 12px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 0.85rem;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(39, 174, 96, 0.2);
+            outline: none;
+        }
+        
+        .form-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        
+        .save-btn, .cancel-btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            flex: 1;
+            transition: all 0.3s ease;
+        }
+        
+        .save-btn:active, .cancel-btn:active {
+            transform: translateY(1px);
+        }
+        
+        .save-btn {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .cancel-btn {
+            background: #95a5a6;
+            color: white;
+        }
+        
+        /* NOTIFICAÇÃO */
+        .notification {
+            position: fixed;
+            top: 50px;
+            right: 15px;
+            left: 15px;
+            padding: 10px 12px;
+            background: var(--primary);
+            color: white;
+            border-radius: 6px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+            z-index: 1000;
+            display: none;
+            font-weight: 500;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        
+        .notification.reminder {
+            background: var(--warning);
+        }
+        
+        .notification.emergency {
+            background: var(--danger);
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 20px;
+            color: #7f8c8d;
+        }
+        
+        .empty-state i {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: #bdc3c7;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 25px;
+            color: #7f8c8d;
+            font-size: 0.8rem;
+            padding: 12px;
+            background: white;
+            border-radius: 6px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+            border-top: 2px solid var(--primary);
+            font-weight: 500;
+        }
+        
+        .today-indicator {
+            background: var(--primary);
+            color: white;
+            padding: 2px 6px;
+            border-radius: 8px;
+            font-size: 0.6rem;
+            margin-left: 5px;
+            font-weight: 700;
+        }
+        
+        /* Configurações de Notificação */
+        .notification-settings {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.06);
+            border-left: 3px solid var(--primary);
+        }
+        
+        .notification-settings h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-family: var(--font-title);
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .settings-options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        
+        .setting-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+        }
+        
+        .alarm-test {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        
+        .alarm-test .btn {
+            font-size: 0.75rem;
+            padding: 5px 8px;
+        }
+        
+        /* Status do WhatsApp */
+        .whatsapp-status {
+            background: #25D366;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.65rem;
+            font-weight: bold;
+            margin-left: 8px;
+        }
+        
+        .whatsapp-status.off {
+            background: #95a5a6;
+        }
+        
+        /* Modal de configurações do WhatsApp */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 450px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            border-bottom: 1px solid var(--light-green);
+            padding-bottom: 10px;
+        }
+        
+        .modal-title {
+            color: var(--primary);
+            font-family: var(--font-title);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            cursor: pointer;
+            color: var(--dark);
+        }
+        
+        .whatsapp-modal .modal-title {
+            color: #25D366;
+        }
+        
+        .whatsapp-info {
+            background: #e8f5e9;
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            font-size: 0.85rem;
+            border-left: 3px solid #25D366;
+        }
+        
+        /* Bottom Navigation for Mobile */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 0;
+            box-shadow: 0 -2px 8px rgba(0,0,0,0.1);
+            z-index: 90;
+        }
+        
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            font-size: 0.75rem;
+            color: var(--dark);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-item.active {
+            color: var(--primary);
+        }
+        
+        .nav-item i {
+            font-size: 1.1rem;
+        }
+        
+        /* Adjust content padding for bottom nav */
+        .main-content {
+            padding-bottom: 60px;
+            display: none;
+        }
+        
+        @media (min-width: 768px) {
+            .bottom-nav {
+                display: none;
+            }
+            
+            .main-content {
+                padding-bottom: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Tela de Login -->
+    <div class="login-screen" id="login-screen">
+        <div class="login-container">
+            <div class="login-avatar">
+                <i class="fas fa-user-md"></i>
+            </div>
+            <h2 class="login-title">Assistente de Saúde</h2>
+            <p class="login-subtitle">Farma Center Martins</p>
+            
+            <div class="login-form">
+                <input type="text" id="login-username" class="login-input" placeholder="Nome de usuário" required>
+                <input type="password" id="login-password" class="login-input" placeholder="Senha" required>
+                <input type="tel" id="login-phone" class="login-input" placeholder="WhatsApp (ex: 84999999999)" required>
+                <button class="login-btn" onclick="login()">
+                    <i class="fas fa-sign-in-alt"></i> Entrar
+                </button>
+            </div>
+            
+            <div class="login-options">
+                <div class="login-option" onclick="quickLogin('marta')">
+                    <strong>Marta Sandra</strong>
+                    <div style="font-size: 0.8rem; color: #666;">Usuário exemplo</div>
+                </div>
+                <div class="login-option" onclick="quickLogin('joao')">
+                    <strong>João Silva</strong>
+                    <div style="font-size: 0.8rem; color: #666;">Usuário exemplo</div>
+                </div>
+                <div class="login-option" onclick="quickLogin('admin')">
+                    <strong>Administrador</strong>
+                    <div style="font-size: 0.8rem; color: #666;">Acesso completo</div>
+                </div>
+            </div>
+            
+            <div class="login-footer">
+                <p>Cadastre seu WhatsApp para receber lembretes automáticos!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Letreiro de informações -->
+    <div class="info-ticker">
+        <div class="ticker-content">
+            <div class="ticker-item">
+                <i class="fas fa-motorcycle"></i>
+                <span>Disk Entregas: (84) 8150-2734</span>
+            </div>
+            <div class="ticker-item">
+                <i class="fas fa-clock"></i>
+                <span>Seg-Sex 9h-18h, Sáb e Dom 9h-12h</span>
+            </div>
+            <div class="ticker-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>R. Antônio José da Rocha 550 - Centro, Major Sales/RN</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notificação -->
+    <div class="notification" id="notification"></div>
+    
+    <div class="container">
+        <div class="main-content" id="main-content">
+            <!-- Cabeçalho Simplificado -->
+            <div class="header">
+                <div class="logo-container">
+                    <img id="farma-logo" class="logo" src="fa.jpg" alt="Farma Center Martins">
+                    <div id="logo-placeholder" class="logo-placeholder">
+                        <i class="fas fa-plus"></i>
+                        <span>Logo</span>
+                    </div>
+                </div>
+                
+                <div class="header-content">
+                    <div class="header-title">FARMA CENTER MARTINS</div>
+                    <div class="header-subtitle">Sua saúde em primeiro lugar</div>
+                </div>
+            </div>
+
+            <!-- Título da Página -->
+            <h1 class="page-title">
+                <i class="fas fa-heartbeat"></i> Assistente de Saúde
+            </h1>
+
+            <!-- Informações do Usuário -->
+            <div class="user-info">
+                <div class="user-info-content">
+                    <div>
+                        Olá, <span id="user-name">Usuário</span>!
+                        <span id="whatsapp-status-indicator" class="whatsapp-status off">WhatsApp: Não configurado</span>
+                    </div>
+                    <button class="btn btn-primary" onclick="editUserProfile()">
+                        <i class="fas fa-user-edit"></i> Perfil
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Botões de Ação -->
+            <div class="action-section">
+                <a href="https://wa.me/558481502734" target="_blank" class="action-btn">
+                    <i class="fas fa-motorcycle"></i> Disk Entregas
+                </a>
+            </div>
+
+            <div class="action-section">
+                <button class="action-btn whatsapp-btn" onclick="openWhatsAppModal()">
+                    <i class="fab fa-whatsapp"></i> Configurar WhatsApp
+                </button>
+            </div>
+
+            <!-- Seções de Lembretes -->
+            <div class="sections-container">
+                <section class="section">
+                    <h2 class="section-title"><i class="fas fa-pills"></i> Medicamentos</h2>
+                    <div class="reminder-list" id="medication-reminders">
+                        <div class="empty-state">
+                            <i class="fas fa-pills"></i>
+                            <p>Nenhum medicamento cadastrado</p>
+                        </div>
+                    </div>
+                    <button class="add-btn" onclick="toggleForm('medication')">
+                        <i class="fas fa-plus"></i> Adicionar Medicamento
+                    </button>
+                    
+                    <div id="medication-form" class="form-container">
+                        <h3>Novo Medicamento</h3>
+                        <div class="form-group">
+                            <label for="med-name">Nome do Medicamento:</label>
+                            <input type="text" id="med-name" placeholder="Ex: Captopril">
+                        </div>
+                        <div class="form-group">
+                            <label for="med-dosage">Dosagem:</label>
+                            <input type="text" id="med-dosage" placeholder="Ex: 1 comprimido">
+                        </div>
+                        <div class="form-group">
+                            <label for="med-time">Horário:</label>
+                            <input type="time" id="med-time">
+                        </div>
+                        <div class="form-group">
+                            <label for="med-frequency">Frequência:</label>
+                            <select id="med-frequency">
+                                <option value="daily">Todos os dias</option>
+                                <option value="weekly">Semanal</option>
+                                <option value="monthly">Mensal</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="med-notes">Observações:</label>
+                            <textarea id="med-notes" rows="2" placeholder="Ex: Tomar após as refeições"></textarea>
+                        </div>
+                        
+                        <div class="form-buttons">
+                            <button class="cancel-btn" onclick="toggleForm('medication')">
+                                <i class="fas fa-times"></i> Cancelar
+                            </button>
+                            <button class="save-btn" onclick="saveMedication()">
+                                <i class="fas fa-save"></i> Salvar
+                            </button>
+                        </div>
+                    </div>
+                </section>
+                
+                <section class="section">
+                    <h2 class="section-title"><i class="fas fa-user-md"></i> Consultas</h2>
+                    
+                    <div class="reminder-list" id="appointment-reminders">
+                        <div class="empty-state">
+                            <i class="fas fa-user-md"></i>
+                            <p>Nenhuma consulta agendada</p>
+                        </div>
+                    </div>
+                    <button class="add-btn" onclick="toggleForm('appointment')">
+                        <i class="fas fa-plus"></i> Agendar Consulta
+                    </button>
+                    
+                    <div id="appointment-form" class="form-container">
+                        <h3>Nova Consulta</h3>
+                        <div class="form-group">
+                            <label for="app-doctor">Médico/Especialidade:</label>
+                            <input type="text" id="app-doctor" placeholder="Ex: Cardiologista">
+                        </div>
+                        <div class="form-group">
+                            <label for="app-date">Data:</label>
+                            <input type="date" id="app-date" min="2025-01-01">
+                        </div>
+                        <div class="form-group">
+                            <label for="app-time">Horário:</label>
+                            <input type="time" id="app-time">
+                        </div>
+                        <div class="form-group">
+                            <label for="app-location">Local:</label>
+                            <input type="text" id="app-location" placeholder="Ex: Hospital X">
+                        </div>
+                        <div class="form-group">
+                            <label for="app-notes">Observações:</label>
+                            <textarea id="app-notes" rows="2" placeholder="Ex: Levar exames"></textarea>
+                        </div>
+                        
+                        <div class="form-buttons">
+                            <button class="cancel-btn" onclick="toggleForm('appointment')">
+                                <i class="fas fa-times"></i> Cancelar
+                            </button>
+                            <button class="save-btn" onclick="saveAppointment()">
+                                <i class="fas fa-save"></i> Salvar
+                            </button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            
+            <!-- Configurações de Notificação -->
+            <div class="notification-settings">
+                <h3><i class="fas fa-bell"></i> Notificações</h3>
+                <div class="settings-options">
+                    <div class="setting-option">
+                        <input type="checkbox" id="browser-notifications" checked>
+                        <label for="browser-notifications">Notificações do navegador</label>
+                    </div>
+                    <div class="setting-option">
+                        <input type="checkbox" id="sound-alerts" checked>
+                        <label for="sound-alerts">Alertas sonoros</label>
+                    </div>
+                    <div class="setting-option">
+                        <input type="checkbox" id="voice-alerts" checked>
+                        <label for="voice-alerts">Alertas de voz</label>
+                    </div>
+                </div>
+                <div class="alarm-test">
+                    <button class="btn btn-warning" onclick="testAlarm()">
+                        <i class="fas fa-volume-up"></i> Testar Som
+                    </button>
+                    <button class="btn btn-info" onclick="testVibration()">
+                        <i class="fas fa-vibration"></i> Testar Vibração
+                    </button>
+                </div>
+            </div>
+            
+            <footer>
+                <p>Farma Center Martins - Cuidando da sua saúde com carinho!</p>
+                <p>Desenvolvido por Rplay Mídia 2024</p>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Modal de Perfil -->
+    <div id="profile-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Meu Perfil</h3>
+                <button class="close-modal" onclick="closeProfileModal()">&times;</button>
+            </div>
+            
+            <div class="form-group">
+                <label for="profile-name">Nome Completo:</label>
+                <input type="text" id="profile-name" placeholder="Digite seu nome completo">
+            </div>
+            
+            <div class="form-group">
+                <label for="profile-phone">Telefone:</label>
+                <input type="tel" id="profile-phone" placeholder="(00) 00000-0000">
+            </div>
+            
+            <div class="form-group">
+                <label for="profile-emergency">Contato de Emergência:</label>
+                <input type="tel" id="profile-emergency" placeholder="(00) 00000-0000">
+            </div>
+            
+            <div class="form-group">
+                <label for="profile-conditions">Condições de Saúde:</label>
+                <textarea id="profile-conditions" rows="2" placeholder="Ex: Hipertensão, Diabetes..."></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="profile-allergies">Alergias:</label>
+                <textarea id="profile-allergies" rows="2" placeholder="Ex: Penicilina, Dipirona..."></textarea>
+            </div>
+            
+            <div class="form-buttons">
+                <button class="cancel-btn" onclick="closeProfileModal()">
+                    <i class="fas fa-times"></i> Cancelar
+                </button>
+                <button class="save-btn" onclick="saveUserProfile()">
+                    <i class="fas fa-save"></i> Salvar
+                </button>
+            </div>
+            
+            <button class="btn btn-danger" onclick="logout()" style="width: 100%; margin-top: 15px;">
+                <i class="fas fa-sign-out-alt"></i> Sair da Conta
+            </button>
+        </div>
+    </div>
+    
+    <!-- Modal de Configurações do WhatsApp -->
+    <div id="whatsapp-modal" class="modal whatsapp-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">
+                    <i class="fab fa-whatsapp"></i> Configurar WhatsApp
+                </h3>
+                <button class="close-modal" onclick="closeWhatsAppModal()">&times;</button>
+            </div>
+            
+            <div class="whatsapp-info">
+                <p>Receba lembretes automáticos de medicamentos e consultas no seu WhatsApp.</p>
+            </div>
+            
+            <div class="form-group">
+                <label for="whatsapp-phone-input">Seu WhatsApp:</label>
+                <input type="tel" id="whatsapp-phone-input" placeholder="(84) 99999-9999" value="">
+            </div>
+            
+            <div class="form-group">
+                <label for="whatsapp-reminder-time">Horário dos Lembretes:</label>
+                <select id="whatsapp-reminder-time">
+                    <option value="8">8:00</option>
+                    <option value="9">9:00</option>
+                    <option value="10">10:00</option>
+                    <option value="11">11:00</option>
+                    <option value="12">12:00</option>
+                </select>
+            </div>
+            
+            <div class="settings-options">
+                <div class="setting-option">
+                    <input type="checkbox" id="whatsapp-consultations" checked>
+                    <label for="whatsapp-consultations">Lembretes de Consultas</label>
+                </div>
+                <div class="setting-option">
+                    <input type="checkbox" id="whatsapp-medications" checked>
+                    <label for="whatsapp-medications">Lembretes de Medicamentos</label>
+                </div>
+            </div>
+            
+            <div class="form-buttons">
+                <button class="cancel-btn" onclick="closeWhatsAppModal()">
+                    <i class="fas fa-times"></i> Cancelar
+                </button>
+                <button class="save-btn" onclick="saveWhatsAppSettings()">
+                    <i class="fas fa-save"></i> Salvar
+                </button>
+            </div>
+            
+            <button class="btn btn-success" onclick="testWhatsApp()" style="width: 100%; margin-top: 10px;">
+                <i class="fab fa-whatsapp"></i> Testar WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation for Mobile -->
+    <div class="bottom-nav">
+        <a href="#" class="nav-item active">
+            <i class="fas fa-home"></i>
+            <span>Início</span>
+        </a>
+        <a href="#" class="nav-item" onclick="toggleForm('medication')">
+            <i class="fas fa-pills"></i>
+            <span>Remédios</span>
+        </a>
+        <a href="#" class="nav-item" onclick="toggleForm('appointment')">
+            <i class="fas fa-user-md"></i>
+            <span>Consultas</span>
+        </a>
+        <a href="https://wa.me/message/TES23SOUVKL5B1" target="_blank" class="nav-item">
+            <i class="fas fa-motorcycle"></i>
+            <span>Entregas</span>
+        </a>
+    </div>
+
+    <script>
+        // ========== SISTEMA PRINCIPAL ==========
+        let currentUser = null;
+        let isLoggedIn = false;
+        let isAdmin = false;
+        
+        let user = {
+            name: "Usuário",
+            phone: "",
+            whatsapp: "",
+            emergencyContact: "",
+            conditions: "",
+            allergies: "",
+            notes: "",
+            medications: [],
+            appointments: [],
+            whatsappSettings: {
+                enabled: true,
+                consultations: true,
+                medications: true,
+                reminderTime: "8"
+            }
+        };
+        
+        let medications = [];
+        let appointments = [];
+        
+        // ========== FUNÇÕES BÁSICAS ==========
+        
+        function login() {
+            const username = document.getElementById('login-username').value;
+            const password = document.getElementById('login-password').value;
+            const phone = document.getElementById('login-phone').value;
+            
+            if (!username || !password || !phone) {
+                showNotification("Por favor, preencha todos os campos!", "error");
+                return;
+            }
+            
+            if (authenticateUser(username, password, phone)) {
+                currentUser = username;
+                isLoggedIn = true;
+                isAdmin = (username === 'admin');
+                
+                loadUserData();
+                showMainApp();
+                showNotification(`Bem-vindo(a), ${user.name}!`);
+                
+                setTimeout(() => {
+                    sendWelcomeWhatsApp();
+                }, 2000);
+            } else {
+                showNotification("Usuário ou senha incorretos!", "error");
+            }
+        }
+        
+        function quickLogin(username) {
+            const passwords = {
+                'marta': 'senha123',
+                'joao': 'senha123',
+                'admin': 'admin123'
+            };
+            
+            const phones = {
+                'marta': '84999999999',
+                'joao': '84988888888',
+                'admin': '84966666666'
+            };
+            
+            document.getElementById('login-username').value = username;
+            document.getElementById('login-password').value = passwords[username];
+            document.getElementById('login-phone').value = phones[username];
+            login();
+        }
+        
+        function authenticateUser(username, password, phone) {
+            const userData = localStorage.getItem(`user_${username}`);
+            
+            if (userData) {
+                try {
+                    const user = JSON.parse(userData);
+                    return user.password === simpleHash(password);
+                } catch (e) {
+                    console.error("Erro ao carregar dados do usuário:", e);
+                }
+            } else {
+                createNewUser(username, password, phone);
+                return true;
+            }
+            
+            return false;
+        }
+        
+        function createNewUser(username, password, phone) {
+            const newUser = {
+                username: username,
+                password: simpleHash(password),
+                profile: {
+                    name: username.charAt(0).toUpperCase() + username.slice(1),
+                    phone: "",
+                    whatsapp: formatPhoneNumber(phone),
+                    emergencyContact: "",
+                    conditions: "",
+                    allergies: "",
+                    notes: "",
+                    medications: [],
+                    appointments: [],
+                    whatsappSettings: {
+                        enabled: true,
+                        consultations: true,
+                        medications: true,
+                        reminderTime: "8"
+                    }
+                },
+                settings: {
+                    browserNotifications: true,
+                    soundAlerts: true,
+                    voiceAlerts: true
+                },
+                createdAt: new Date().toISOString()
+            };
+            
+            localStorage.setItem(`user_${username}`, JSON.stringify(newUser));
+        }
+        
+        function simpleHash(str) {
+            let hash = 0;
+            for (let i = 0; i < str.length; i++) {
+                const char = str.charCodeAt(i);
+                hash = ((hash << 5) - hash) + char;
+                hash = hash & hash;
+            }
+            return hash.toString();
+        }
+        
+        function loadUserData() {
+            if (!currentUser) return;
+            
+            const userData = localStorage.getItem(`user_${currentUser}`);
+            if (userData) {
+                try {
+                    const userObj = JSON.parse(userData);
+                    user = userObj.profile;
+                    medications = user.medications || [];
+                    appointments = user.appointments || [];
+                    
+                    document.getElementById('user-name').textContent = user.name;
+                    updateWhatsAppStatusIndicator();
+                } catch (e) {
+                    console.error("Erro ao carregar dados do usuário:", e);
+                }
+            }
+        }
+        
+        function saveUserData() {
+            if (!currentUser) return;
+            
+            const userData = localStorage.getItem(`user_${currentUser}`);
+            if (userData) {
+                try {
+                    const userObj = JSON.parse(userData);
+                    userObj.profile = user;
+                    userObj.profile.medications = medications;
+                    userObj.profile.appointments = appointments;
+                    
+                    localStorage.setItem(`user_${currentUser}`, JSON.stringify(userObj));
+                } catch (e) {
+                    console.error("Erro ao salvar dados do usuário:", e);
+                }
+            }
+        }
+        
+        function showMainApp() {
+            document.getElementById('login-screen').style.display = 'none';
+            document.getElementById('main-content').style.display = 'block';
+            
+            loadMedications();
+            loadAppointments();
+            loadSavedLogo();
+            checkLogoLoad();
+        }
+        
+        function logout() {
+            if (confirm("Deseja sair da sua conta?")) {
+                currentUser = null;
+                isLoggedIn = false;
+                isAdmin = false;
+                
+                user = {
+                    name: "Usuário",
+                    phone: "",
+                    whatsapp: "",
+                    emergencyContact: "",
+                    conditions: "",
+                    allergies: "",
+                    notes: "",
+                    medications: [],
+                    appointments: [],
+                    whatsappSettings: {
+                        enabled: true,
+                        consultations: true,
+                        medications: true,
+                        reminderTime: "8"
+                    }
+                };
+                
+                medications = [];
+                appointments = [];
+                
+                document.getElementById('login-screen').style.display = 'flex';
+                document.getElementById('main-content').style.display = 'none';
+                document.getElementById('login-username').value = '';
+                document.getElementById('login-password').value = '';
+                document.getElementById('login-phone').value = '';
+                
+                showNotification("Você saiu da sua conta.");
+            }
+        }
+        
+        // ========== FUNÇÕES DE MEDICAMENTOS ==========
+        
+        function loadMedications() {
+            const container = document.getElementById('medication-reminders');
+            
+            if (medications.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-pills"></i>
+                        <p>Nenhum medicamento cadastrado</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = '';
+            
+            medications.forEach(med => {
+                const reminder = document.createElement('div');
+                reminder.className = 'reminder-item';
+                reminder.innerHTML = `
+                    <div class="reminder-header">
+                        <div class="reminder-title">${med.name}</div>
+                        <div class="reminder-time">${med.time}</div>
+                    </div>
+                    <div class="reminder-details">
+                        <div><strong>Dosagem:</strong> ${med.dosage}</div>
+                        <div><strong>Frequência:</strong> ${getFrequencyText(med.frequency)}</div>
+                        ${med.notes ? `<div><strong>Observações:</strong> ${med.notes}</div>` : ''}
+                    </div>
+                    <div class="reminder-actions">
+                        <button class="btn btn-success" onclick="editMedication(${med.id})">
+                            <i class="fas fa-edit"></i> Editar
+                        </button>
+                        <button class="btn btn-danger" onclick="deleteMedication(${med.id})">
+                            <i class="fas fa-trash"></i> Excluir
+                        </button>
+                    </div>
+                `;
+                container.appendChild(reminder);
+            });
+        }
+        
+        function toggleForm(type) {
+            if (!isLoggedIn) return;
+            
+            const form = document.getElementById(`${type}-form`);
+            const isVisible = form.style.display === 'block';
+            
+            document.querySelectorAll('.form-container').forEach(f => {
+                f.style.display = 'none';
+            });
+            
+            form.style.display = isVisible ? 'none' : 'block';
+            
+            if (!isVisible) {
+                if (type === 'medication') {
+                    document.getElementById('med-name').value = '';
+                    document.getElementById('med-dosage').value = '';
+                    document.getElementById('med-time').value = '';
+                    document.getElementById('med-frequency').value = 'daily';
+                    document.getElementById('med-notes').value = '';
+                } else {
+                    document.getElementById('app-doctor').value = '';
+                    document.getElementById('app-date').value = '';
+                    document.getElementById('app-time').value = '';
+                    document.getElementById('app-location').value = '';
+                    document.getElementById('app-notes').value = '';
+                }
+            }
+        }
+        
+        function saveMedication() {
+            if (!isLoggedIn) return;
+            
+            const name = document.getElementById('med-name').value;
+            const dosage = document.getElementById('med-dosage').value;
+            const time = document.getElementById('med-time').value;
+            const frequency = document.getElementById('med-frequency').value;
+            const notes = document.getElementById('med-notes').value;
+            
+            if (name && dosage && time) {
+                const newMed = {
+                    id: medications.length > 0 ? Math.max(...medications.map(m => m.id)) + 1 : 1,
+                    name,
+                    dosage,
+                    time,
+                    frequency,
+                    notes
+                };
+                
+                medications.push(newMed);
+                saveUserData();
+                loadMedications();
+                toggleForm('medication');
+                showNotification("Medicamento adicionado com sucesso!");
+            } else {
+                showNotification('Preencha nome, dosagem e horário.', "error");
+            }
+        }
+        
+        function editMedication(id) {
+            if (!isLoggedIn) return;
+            
+            const medication = medications.find(m => m.id === id);
+            if (medication) {
+                document.getElementById('med-name').value = medication.name;
+                document.getElementById('med-dosage').value = medication.dosage;
+                document.getElementById('med-time').value = medication.time;
+                document.getElementById('med-frequency').value = medication.frequency;
+                document.getElementById('med-notes').value = medication.notes;
+                
+                medications = medications.filter(m => m.id !== id);
+                toggleForm('medication');
+            }
+        }
+        
+        function deleteMedication(id) {
+            if (!isLoggedIn) return;
+            
+            if (confirm("Excluir este medicamento?")) {
+                medications = medications.filter(m => m.id !== id);
+                saveUserData();
+                loadMedications();
+                showNotification("Medicamento excluído!");
+            }
+        }
+        
+        // ========== FUNÇÕES DE CONSULTAS ==========
+        
+        function loadAppointments() {
+            const container = document.getElementById('appointment-reminders');
+            
+            if (appointments.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-user-md"></i>
+                        <p>Nenhuma consulta agendada</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = '';
+            
+            const today = getTodayDate();
+            
+            appointments.forEach(app => {
+                const reminder = document.createElement('div');
+                reminder.className = 'reminder-item';
+                if (app.date === today) {
+                    reminder.classList.add('urgent');
+                }
+                
+                reminder.innerHTML = `
+                    <div class="reminder-header">
+                        <div class="reminder-title">${app.doctor} ${app.date === today ? '<span class="today-indicator">HOJE</span>' : ''}</div>
+                        <div class="reminder-time">${formatDate(app.date)} ${app.time}</div>
+                    </div>
+                    <div class="reminder-details">
+                        <div><strong>Local:</strong> ${app.location}</div>
+                        ${app.notes ? `<div><strong>Observações:</strong> ${app.notes}</div>` : ''}
+                    </div>
+                    <div class="reminder-actions">
+                        <button class="btn btn-success" onclick="editAppointment(${app.id})">
+                            <i class="fas fa-edit"></i> Editar
+                        </button>
+                        <button class="btn btn-danger" onclick="deleteAppointment(${app.id})">
+                            <i class="fas fa-trash"></i> Excluir
+                        </button>
+                    </div>
+                `;
+                container.appendChild(reminder);
+            });
+        }
+        
+        function saveAppointment() {
+            if (!isLoggedIn) return;
+            
+            const doctor = document.getElementById('app-doctor').value;
+            const date = document.getElementById('app-date').value;
+            const time = document.getElementById('app-time').value;
+            const location = document.getElementById('app-location').value;
+            const notes = document.getElementById('app-notes').value;
+            
+            if (doctor && date && time) {
+                const newApp = {
+                    id: appointments.length > 0 ? Math.max(...appointments.map(a => a.id)) + 1 : 1,
+                    doctor,
+                    date,
+                    time,
+                    location,
+                    notes
+                };
+                
+                appointments.push(newApp);
+                saveUserData();
+                loadAppointments();
+                toggleForm('appointment');
+                showNotification("Consulta agendada com sucesso!");
+            } else {
+                showNotification('Preencha médico, data e horário.', "error");
+            }
+        }
+        
+        function editAppointment(id) {
+            if (!isLoggedIn) return;
+            
+            const appointment = appointments.find(a => a.id === id);
+            if (appointment) {
+                document.getElementById('app-doctor').value = appointment.doctor;
+                document.getElementById('app-date').value = appointment.date;
+                document.getElementById('app-time').value = appointment.time;
+                document.getElementById('app-location').value = appointment.location;
+                document.getElementById('app-notes').value = appointment.notes;
+                
+                appointments = appointments.filter(a => a.id !== id);
+                toggleForm('appointment');
+            }
+        }
+        
+        function deleteAppointment(id) {
+            if (!isLoggedIn) return;
+            
+            if (confirm("Excluir esta consulta?")) {
+                appointments = appointments.filter(a => a.id !== id);
+                saveUserData();
+                loadAppointments();
+                showNotification("Consulta excluída!");
+            }
+        }
+        
+        // ========== FUNÇÕES DE PERFIL ==========
+        
+        function editUserProfile() {
+            if (!isLoggedIn) return;
+            
+            document.getElementById('profile-name').value = user.name;
+            document.getElementById('profile-phone').value = user.phone;
+            document.getElementById('profile-emergency').value = user.emergencyContact;
+            document.getElementById('profile-conditions').value = user.conditions;
+            document.getElementById('profile-allergies').value = user.allergies;
+            
+            document.getElementById('profile-modal').style.display = 'flex';
+        }
+        
+        function closeProfileModal() {
+            document.getElementById('profile-modal').style.display = 'none';
+        }
+        
+        function saveUserProfile() {
+            if (!isLoggedIn) return;
+            
+            const name = document.getElementById('profile-name').value;
+            const phone = document.getElementById('profile-phone').value;
+            const emergencyContact = document.getElementById('profile-emergency').value;
+            const conditions = document.getElementById('profile-conditions').value;
+            const allergies = document.getElementById('profile-allergies').value;
+            
+            if (!name) {
+                showNotification("Informe seu nome!", "error");
+                return;
+            }
+            
+            user.name = name;
+            user.phone = phone;
+            user.emergencyContact = emergencyContact;
+            user.conditions = conditions;
+            user.allergies = allergies;
+            
+            saveUserData();
+            document.getElementById('user-name').textContent = user.name;
+            closeProfileModal();
+            showNotification("Perfil salvo!");
+        }
+        
+        // ========== SISTEMA DE WHATSAPP ==========
+        
+        function openWhatsAppModal() {
+            const whatsappModal = document.getElementById('whatsapp-modal');
+            whatsappModal.style.display = 'flex';
+            loadWhatsAppSettings();
+        }
+        
+        function closeWhatsAppModal() {
+            document.getElementById('whatsapp-modal').style.display = 'none';
+        }
+        
+        function loadWhatsAppSettings() {
+            document.getElementById('whatsapp-phone-input').value = user.whatsapp || "";
+            document.getElementById('whatsapp-reminder-time').value = user.whatsappSettings.reminderTime;
+            document.getElementById('whatsapp-consultations').checked = user.whatsappSettings.consultations;
+            document.getElementById('whatsapp-medications').checked = user.whatsappSettings.medications;
+        }
+        
+        function saveWhatsAppSettings() {
+            const phoneInput = document.getElementById('whatsapp-phone-input').value;
+            
+            if (!isValidPhoneNumber(phoneInput)) {
+                showNotification("Número de WhatsApp inválido!", "error");
+                return;
+            }
+            
+            user.whatsapp = formatPhoneNumber(phoneInput);
+            user.whatsappSettings.reminderTime = document.getElementById('whatsapp-reminder-time').value;
+            user.whatsappSettings.consultations = document.getElementById('whatsapp-consultations').checked;
+            user.whatsappSettings.medications = document.getElementById('whatsapp-medications').checked;
+            
+            saveUserData();
+            closeWhatsAppModal();
+            updateWhatsAppStatusIndicator();
+            showNotification("WhatsApp configurado!");
+        }
+        
+        function isValidPhoneNumber(phone) {
+            const cleanPhone = phone.replace(/\D/g, '');
+            return cleanPhone.length >= 10 && cleanPhone.length <= 11;
+        }
+        
+        function formatPhoneNumber(phone) {
+            return phone.replace(/\D/g, '');
+        }
+        
+        function updateWhatsAppStatusIndicator() {
+            const indicator = document.getElementById('whatsapp-status-indicator');
+            if (user.whatsapp) {
+                indicator.textContent = `WhatsApp: ${user.whatsapp}`;
+                indicator.classList.remove('off');
+            } else {
+                indicator.textContent = "WhatsApp: Não configurado";
+                indicator.classList.add('off');
+            }
+        }
+        
+        function sendWelcomeWhatsApp() {
+            if (!user.whatsapp) return;
+            
+            const message = `Olá ${user.name}! Bem-vindo(a) ao Assistente de Saúde da Farma Center Martins! 🏥\n\nAgora você receberá lembretes de consultas e medicamentos.\n\nCuide da sua saúde! 💚\n\nDisk Entregas: (84) 8150-2734`;
+            
+            sendWhatsAppMessage(message);
+        }
+        
+        function sendWhatsAppMessage(message) {
+            if (!user.whatsapp) return;
+            
+            const formattedPhone = "55" + user.whatsapp;
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://wa.me/${formattedPhone}?text=${encodedMessage}`;
+            
+            window.open(whatsappUrl, '_blank');
+        }
+        
+        function testWhatsApp() {
+            if (!user.whatsapp) {
+                showNotification("Configure o WhatsApp primeiro!", "error");
+                return;
+            }
+            
+            const message = `💊 TESTE - FARMA CENTER MARTINS 💊\n\nOlá ${user.name}! Seu WhatsApp está configurado corretamente!\n\nVocê receberá lembretes automáticos.`;
+            
+            sendWhatsAppMessage(message);
+            showNotification("Mensagem de teste enviada!");
+        }
+        
+        // ========== FUNÇÕES AUXILIARES ==========
+        
+        function showNotification(message, type = "success") {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.className = 'notification';
+            
+            if (type === "error") {
+                notification.style.background = "var(--danger)";
+            } else if (type === "reminder") {
+                notification.style.background = "var(--warning)";
+            }
+            
+            notification.style.display = 'block';
+            
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 4000);
+        }
+        
+        function testAlarm() {
+            showNotification("Teste de alarme realizado!", "reminder");
+        }
+        
+        function testVibration() {
+            if (navigator.vibrate) {
+                navigator.vibrate([200, 100, 200]);
+                showNotification("Teste de vibração realizado!", "reminder");
+            }
+        }
+        
+        // ========== FUNÇÕES DE LOGO ==========
+        
+        function loadSavedLogo() {
+            const savedLogo = localStorage.getItem('farmaCenterLogo');
+            if (savedLogo) {
+                const logoImg = document.getElementById('farma-logo');
+                logoImg.src = savedLogo;
+            }
+        }
+        
+        function checkLogoLoad() {
+            const logoImg = document.getElementById('farma-logo');
+            const placeholder = document.getElementById('logo-placeholder');
+            
+            logoImg.onerror = function() {
+                this.style.display = 'none';
+                placeholder.style.display = 'flex';
+            };
+            
+            logoImg.onload = function() {
+                placeholder.style.display = 'none';
+                this.style.display = 'block';
+            };
+            
+            if (logoImg.complete) {
+                if (logoImg.naturalWidth !== 0) {
+                    placeholder.style.display = 'none';
+                } else {
+                    logoImg.style.display = 'none';
+                    placeholder.style.display = 'flex';
+                }
+            }
+        }
+        
+        // ========== FUNÇÕES DE DATA/HORA ==========
+        function getTodayDate() {
+            return new Date().toISOString().split('T')[0];
+        }
+        
+        function formatDate(dateString) {
+            const [year, month, day] = dateString.split('-');
+            return `${day}/${month}`;
+        }
+        
+        function getFrequencyText(frequency) {
+            const frequencies = {
+                'daily': 'Diário',
+                'weekly': 'Semanal',
+                'monthly': 'Mensal'
+            };
+            return frequencies[frequency] || frequency;
+        }
+        
+        // ========== INICIALIZAÇÃO ==========
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedUser = localStorage.getItem('currentUser');
+            if (savedUser) {
+                currentUser = savedUser;
+                isLoggedIn = true;
+                isAdmin = (savedUser === 'admin');
+                loadUserData();
+                showMainApp();
+            }
+            
+            document.getElementById('app-date').min = '2025-01-01';
+        });
+    </script>
+</body>
+</html>
